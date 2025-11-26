@@ -1,0 +1,80 @@
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  background-color: #1E1E1E;
+  color: #E0E0E0;
+  overflow: hidden; /* To prevent scrollbars */
+}
+
+.App {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  justify-content: center; /* Center items vertically */
+  align-items: center;
+  height: 100vh; /* Use viewport height */
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.counter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1; /* Allow this to take up available space */
+}
+
+.circle-button {
+  width: 70vw; /* 70% of viewport width */
+  height: 70vw; /* 70% of viewport width */
+  max-width: 70vh; /* Also limit by height on landscape */
+  max-height: 70vh; /* Also limit by height on landscape */
+  cursor: pointer;
+  touch-action: manipulation; /* Prevents zoom on double-tap */
+  transition: all 0.1s ease-in-out;
+  border-radius: 50%;
+  box-shadow: 
+    0px 10px 15px rgba(0, 0, 0, 0.4),
+    inset 0px -8px 0px rgba(0, 0, 0, 0.3);
+}
+
+.circle-button circle {
+  fill: url(#buttonGradient);
+  stroke: #1A1A1A;
+  stroke-width: 5;
+}
+
+.circle-button:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0px 5px 10px rgba(0, 0, 0, 0.4),
+    inset 0px -4px 0px rgba(0, 0, 0, 0.3);
+}
+
+.counter-text {
+  font-size: 15vw; /* Relative font size */
+  font-weight: bold;
+  font-family: sans-serif;
+  fill: white;
+  text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+}
+
+.reset-button {
+  /* Removed position: fixed */
+  padding: 15px 30px;
+  font-size: 24px; /* Increased font size */
+  cursor: pointer;
+  background-color: #333;
+  color: #E0E0E0;
+  border: 1px solid #555;
+  border-radius: 8px; /* Slightly more rounded corners */
+  transition: background-color 0.2s;
+  width: 70vw; /* Make it the same width as the button */
+  max-width: 400px; /* But cap it at a reasonable size */
+  margin-top: 20px; /* Space from the top button */
+  margin-bottom: 5vh; /* Space from the bottom of the screen */
+}
+
+.reset-button:hover {
+  background-color: #444;
+}
